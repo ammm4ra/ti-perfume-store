@@ -1,0 +1,288 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TI Parfums</title>
+<meta name="description" content="TI Parfums. Luxury fragrance in black and silver.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--black:#0b0b0c;--ink:#141416;--silver:#c9ccd1;--dim:#8b8f96;--line:#2a2b2f}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--silver);font-family:Inter,sans-serif;font-weight:300;line-height:1.6}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block;width:100%;height:100%;object-fit:cover}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:500;color:#f2f3f5;letter-spacing:.02em}
+.wrap{padding:0 5vw}
+section{padding:80px 0}
+.eyebrow{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--dim);margin-bottom:12px}
+.center{text-align:center;margin-bottom:48px}
+.center h2{font-size:clamp(30px,4vw,48px)}
+
+header{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;
+  padding:18px 5vw;background:rgba(11,11,12,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;letter-spacing:.35em;color:#fff}
+nav{display:flex;align-items:center;gap:26px}
+nav a,nav button{font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+nav a:hover,nav button:hover{color:#fff}
+@media(max-width:600px){nav{gap:14px}nav a,nav button{font-size:10px;letter-spacing:.12em}.logo{font-size:22px}}
+
+.frame{position:relative;overflow:hidden;background:var(--ink)}
+.frame picture{position:absolute;inset:0}
+.fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;
+  font-family:'Cormorant Garamond',serif;font-size:20px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);border:1px solid var(--line)}
+.r-hero{aspect-ratio:4/5}.r-card{aspect-ratio:4/5}.r-coll{aspect-ratio:3/2}.r-detail{aspect-ratio:1/1}.r-thumb{aspect-ratio:1/1}
+@media(min-width:800px){.r-hero{aspect-ratio:21/9}}
+
+.hero{position:relative}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(11,11,12,.75),transparent 55%);pointer-events:none}
+.hero-text{position:absolute;z-index:2;left:5vw;right:5vw;bottom:9%;max-width:600px}
+.hero-text h1{font-size:clamp(38px,6vw,84px);line-height:1.05;margin-bottom:22px}
+.btn{display:inline-block;padding:14px 34px;border:1px solid var(--silver);font-size:12px;letter-spacing:.25em;text-transform:uppercase;transition:.25s}
+.btn:hover{background:var(--silver);color:var(--black)}
+.btn.solid{background:var(--silver);color:var(--black)}
+.btn.solid:hover{background:#fff}
+
+.collections{display:grid;gap:24px;grid-template-columns:1fr}
+@media(min-width:800px){.collections{grid-template-columns:repeat(3,1fr)}}
+.coll h3{margin-top:16px;font-size:26px}
+.meta{font-size:12px;color:var(--dim);letter-spacing:.1em}
+
+.grid{display:grid;gap:34px 22px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:900px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1200px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card h3{margin-top:14px;font-size:22px}
+.card .price{margin-top:4px;font-size:14px;color:#fff}
+.card .frame img,.coll .frame img{transition:transform .6s}
+.card:hover .frame img,.coll:hover .frame img{transform:scale(1.04)}
+
+.detail{display:grid;gap:40px;grid-template-columns:1fr}
+@media(min-width:900px){.detail{grid-template-columns:1.1fr 1fr;align-items:start}}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.thumbs .frame{cursor:pointer;border:1px solid var(--line)}
+.detail h1{font-size:clamp(34px,4vw,54px);margin:8px 0 12px}
+.notes{margin:24px 0;border-top:1px solid var(--line)}
+.notes div{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);margin-right:12px}
+.qty button{width:40px;height:46px;font-size:18px}
+.qty span{min-width:30px;text-align:center}
+
+.about{display:grid;gap:30px;max-width:900px;margin:0 auto;text-align:center}
+.about p{font-size:17px;max-width:680px;margin:0 auto}
+.perks{display:grid;gap:24px;grid-template-columns:1fr;margin-top:50px;text-align:center}
+@media(min-width:800px){.perks{grid-template-columns:repeat(3,1fr)}}
+.perks h3{font-size:22px;margin-bottom:6px}
+
+footer{padding:50px 5vw;border-top:1px solid var(--line);font-size:12px;letter-spacing:.15em;color:var(--dim);text-align:center}
+footer .logo{display:block;margin-bottom:14px;font-size:24px}
+
+/* bag drawer */
+#shade{position:fixed;inset:0;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:.3s;z-index:30}
+#shade.on{opacity:1;pointer-events:auto}
+#bag{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:var(--ink);border-left:1px solid var(--line);
+  transform:translateX(100%);transition:.35s;z-index:31;display:flex;flex-direction:column}
+#bag.on{transform:none}
+#bag header{position:static;padding:20px 24px}
+.bag-items{flex:1;overflow:auto;padding:0 24px}
+.line{display:grid;grid-template-columns:70px 1fr auto;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);align-items:center}
+.line .frame{aspect-ratio:4/5}
+.line h4{font-family:'Cormorant Garamond',serif;font-size:18px;color:#fff;font-weight:500}
+.line small{color:var(--dim);display:block}
+.line .rm{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--dim)}
+.bag-foot{padding:24px;border-top:1px solid var(--line)}
+.sub{display:flex;justify-content:space-between;margin-bottom:16px;color:#fff}
+.bag-foot .btn{width:100%;text-align:center}
+.note{font-size:12px;color:var(--dim);margin-top:12px;text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#/">TI</a>
+  <nav>
+    <a href="#/collection/men">Men</a>
+    <a href="#/collection/women">Women</a>
+    <a href="#/collection/unisex">Unisex</a>
+    <button id="openBag" aria-label="Open shopping bag">Bag (<span id="count">0</span>)</button>
+  </nav>
+</header>
+
+<main id="app"></main>
+
+<footer>
+  <a class="logo" href="#/">TI PARFUMS</a>
+  &copy; TI PARFUMS. ALL RIGHTS RESERVED.
+</footer>
+
+<div id="shade"></div>
+<aside id="bag" aria-label="Shopping bag">
+  <header><span class="logo" style="font-size:20px;letter-spacing:.25em">YOUR BAG</span><button id="closeBag" aria-label="Close bag">Close</button></header>
+  <div class="bag-items" id="bagItems"></div>
+  <div class="bag-foot">
+    <div class="sub"><span>Subtotal</span><span id="subtotal">$0</span></div>
+    <button class="btn solid" id="checkout">Checkout</button>
+    <p class="note">Complimentary shipping on orders over $200.</p>
+  </div>
+</aside>
+
+<script>
+/* ================= IMAGE SYSTEM =================
+   Put your photographs in an "images" folder next to this file.
+   Each image needs a JPG, and a WebP copy is optional but faster.
+
+   Hero (jpg and webp):
+     images/hero/hero-desktop-1600  images/hero/hero-desktop-2400   (21:9)
+     images/hero/hero-mobile-600    images/hero/hero-mobile-900     (4:5)
+   Collections:  images/collections/men-800.jpg, men-1600.jpg  (also women, unisex)  (3:2)
+   Products:     images/products/{slug}-800.jpg, {slug}-1600.jpg                      (4:5)
+   Gallery:      images/products/{slug}-detail1-800.jpg, -1600.jpg  (detail1 to detail3) (1:1)
+*/
+function pic(base, alt, sizes, widths){
+  const set = e => widths.map(w=>`${base}-${w}.${e} ${w}w`).join(", ");
+  const big = widths[widths.length-1];
+  return `<picture>
+    <img src="${base}-${big}.jpg" srcset="${set('jpg')}" sizes="${sizes}" alt="${alt}" loading="lazy" decoding="async" onerror="imgFail(this)">
+  </picture>`;
+}
+function imgFail(img){
+  const f = img.closest('.frame');
+  if(f.dataset.hide){ f.remove(); } else { const p = img.closest('picture'); if(p) p.remove(); }
+}
+function frame(cls, label, inner, extra=""){
+  return `<div class="frame ${cls}" ${extra}><div class="fallback">${label}</div>${inner}</div>`;
+}
+
+/* ================= DATA ================= */
+const PRODUCTS = [
+ {slug:"noir-absolu",name:"Noir Absolu",cat:"men",type:"Eau de Parfum",ml:100,price:185,top:"Black pepper, bergamot",heart:"Vetiver, iris",base:"Oud, leather"},
+ {slug:"argent-vif",name:"Argent Vif",cat:"men",type:"Eau de Toilette",ml:100,price:145,top:"Grapefruit, juniper",heart:"Cedar, sage",base:"Musk, amber"},
+ {slug:"minuit-fer",name:"Minuit de Fer",cat:"men",type:"Extrait de Parfum",ml:50,price:240,top:"Cardamom, saffron",heart:"Tobacco leaf",base:"Sandalwood, tonka"},
+ {slug:"lune-soie",name:"Lune de Soie",cat:"women",type:"Eau de Parfum",ml:75,price:175,top:"Pear, pink pepper",heart:"Jasmine, peony",base:"White musk, cashmeran"},
+ {slug:"rose-platine",name:"Rose Platine",cat:"women",type:"Eau de Parfum",ml:75,price:190,top:"Lychee, mandarin",heart:"Damask rose",base:"Patchouli, vanilla"},
+ {slug:"velours-blanc",name:"Velours Blanc",cat:"women",type:"Extrait de Parfum",ml:50,price:235,top:"Neroli, aldehydes",heart:"Tuberose, orris",base:"Ambrette, benzoin"},
+ {slug:"ombre-neutre",name:"Ombre Neutre",cat:"unisex",type:"Eau de Parfum",ml:100,price:195,top:"Elemi, cardamom",heart:"Incense, iris",base:"Cypress, ambergris"},
+ {slug:"cristal-brut",name:"Cristal Brut",cat:"unisex",type:"Eau de Parfum",ml:100,price:180,top:"Ginger, lemon",heart:"Violet leaf",base:"Cedar, white woods"},
+ {slug:"encens-lune",name:"Encens de Lune",cat:"unisex",type:"Extrait de Parfum",ml:50,price:250,top:"Frankincense",heart:"Myrrh, labdanum",base:"Oud, benzoin"}
+];
+const COLLECTIONS = {
+ men:{title:"For Him",blurb:"Dark woods, leather and smoke."},
+ women:{title:"For Her",blurb:"Luminous florals with a silver edge."},
+ unisex:{title:"Unisex",blurb:"Fragrance without boundaries."}
+};
+const money = n => "$" + n.toLocaleString("en-US");
+
+/* ================= CART ================= */
+let cart = [];
+try{ cart = JSON.parse(localStorage.getItem("ti-cart")||"[]"); }catch(e){}
+function saveCart(){ try{ localStorage.setItem("ti-cart", JSON.stringify(cart)); }catch(e){} }
+function addToCart(slug, q=1){
+  const l = cart.find(i=>i.slug===slug);
+  l ? l.qty += q : cart.push({slug, qty:q});
+  saveCart(); renderBag(); openBag();
+}
+function changeQty(slug, d){
+  const l = cart.find(i=>i.slug===slug); if(!l) return;
+  l.qty += d; if(l.qty<1) cart = cart.filter(i=>i!==l);
+  saveCart(); renderBag();
+}
+function renderBag(){
+  const items = cart.map(i=>({...i, p:PRODUCTS.find(x=>x.slug===i.slug)})).filter(i=>i.p);
+  document.getElementById("count").textContent = items.reduce((s,i)=>s+i.qty,0);
+  document.getElementById("subtotal").textContent = money(items.reduce((s,i)=>s+i.qty*i.p.price,0));
+  document.getElementById("bagItems").innerHTML = items.length ? items.map(i=>`
+    <div class="line">
+      ${frame("", i.p.name, pic(`images/products/${i.p.slug}`, i.p.name, "70px", [800,1600]))}
+      <div><h4>${i.p.name}</h4><small>${i.p.type}, ${i.p.ml} ml</small>
+        <div class="qty" style="margin-top:8px"><button onclick="changeQty('${i.slug}',-1)" aria-label="Decrease">&minus;</button><span>${i.qty}</span><button onclick="changeQty('${i.slug}',1)" aria-label="Increase">+</button></div></div>
+      <div style="text-align:right;color:#fff">${money(i.p.price*i.qty)}<br><button class="rm" onclick="changeQty('${i.slug}',-${i.qty})">Remove</button></div>
+    </div>`).join("") : `<p style="padding:40px 0;text-align:center;color:var(--dim)">Your bag is empty.</p>`;
+}
+const bag = document.getElementById("bag"), shade = document.getElementById("shade");
+function openBag(){ bag.classList.add("on"); shade.classList.add("on"); }
+function closeBag(){ bag.classList.remove("on"); shade.classList.remove("on"); }
+document.getElementById("openBag").onclick = openBag;
+document.getElementById("closeBag").onclick = closeBag;
+shade.onclick = closeBag;
+addEventListener("keydown", e=>{ if(e.key==="Escape") closeBag(); });
+document.getElementById("checkout").onclick = ()=>{
+  if(!cart.length) return;
+  alert("Checkout is not connected yet. Connect a payment provider (Stripe, Shopify Buy Button, or a local gateway) to take orders.");
+};
+
+/* ================= VIEWS ================= */
+function card(p){
+  return `<a class="card" href="#/product/${p.slug}">
+    ${frame("r-card", p.name, pic(`images/products/${p.slug}`, `${p.name} ${p.type} bottle`, "(min-width:1200px) 25vw,(min-width:900px) 33vw,50vw",[800,1600]))}
+    <h3>${p.name}</h3><div class="meta">${p.type} &middot; ${p.ml} ml</div><div class="price">${money(p.price)}</div></a>`;
+}
+function home(){
+  const hero = `<div class="hero">
+    <div class="frame r-hero"><div class="fallback">TI PARFUMS</div>
+      <picture>
+images/hero/hero-desktop-2400.webp 2400w" sizes="100vw">
+        <source media="(min-width:800px)" srcset="images/hero/hero-desktop-1600.jpg 1600w, images/hero/hero-desktop-2400.jpg 2400w" sizes="100vw">
+sizes="100vw">
+        <img src="images/hero/hero-mobile-900.jpg" srcset="images/hero/hero-mobile-600.jpg 600w, images/hero/hero-mobile-900.jpg 900w" sizes="100vw"
+             alt="TI black and silver perfume bottle" fetchpriority="high" onerror="imgFail(this)">
+      </picture>
+    </div>
+    <div class="hero-text"><div class="eyebrow">The New Collection</div><h1>Silver on Black.<br>Scent in Its Purest Form.</h1><a class="btn" href="#/collection/women">Discover</a></div>
+  </div>`;
+  const colls = Object.entries(COLLECTIONS).map(([k,c])=>`<a class="coll" href="#/collection/${k}">
+      ${frame("r-coll", c.title, pic(`images/collections/${k}`, `${c.title} perfume collection`, "(min-width:800px) 33vw,100vw",[800,1600]))}
+      <h3>${c.title}</h3><div class="meta">${c.blurb}</div></a>`).join("");
+  return hero +
+   `<section class="wrap"><div class="center"><div class="eyebrow">Collections</div><h2>Find Your Signature</h2></div><div class="collections">${colls}</div></section>
+    <section class="wrap" style="padding-top:0"><div class="center"><div class="eyebrow">Bestsellers</div><h2>Iconic Fragrances</h2></div><div class="grid">${PRODUCTS.filter((p,i)=>[0,3,4,6].includes(i)).map(card).join("")}</div></section>
+    <section class="wrap" style="border-top:1px solid var(--line)"><div class="about"><div><div class="eyebrow">The House</div><h2 style="font-size:clamp(30px,4vw,48px)">Crafted in Small Batches</h2></div>
+      <p>TI Parfums pairs rare raw materials with a restrained black and silver design. Each fragrance is composed to last, and each bottle is finished by hand.</p></div>
+      <div class="perks"><div><h3>Authentic Ingredients</h3><p class="meta">Responsibly sourced</p></div><div><h3>Gift Ready</h3><p class="meta">Signature black box</p></div><div><h3>Worldwide Delivery</h3><p class="meta">Tracked and insured</p></div></div></section>`;
+}
+function collection(k){
+  const c = COLLECTIONS[k]; if(!c) return home();
+  return `<section class="wrap"><div class="center"><div class="eyebrow">Collection</div><h2>${c.title}</h2><p class="meta" style="margin-top:8px">${c.blurb}</p></div>
+    <div class="grid">${PRODUCTS.filter(p=>p.cat===k).map(card).join("")}</div></section>`;
+}
+let qtyNow = 1;
+function product(slug){
+  const p = PRODUCTS.find(x=>x.slug===slug); if(!p) return home();
+  qtyNow = 1;
+  const s = "(min-width:900px) 55vw,100vw";
+  return `<section class="wrap"><div class="detail"><div>
+      <div id="mainimg">${frame("r-detail", p.name, pic(`images/products/${p.slug}`, `${p.name} bottle, front view`, s,[800,1600]))}</div>
+      <div class="thumbs">
+        ${[1,2,3].map(i=>`<div onclick="swapMain(this)">${frame("r-thumb", "", pic(`images/products/${p.slug}-detail${i}`, `${p.name} detail ${i}`, "(min-width:900px) 18vw,33vw",[800,1600]), 'data-hide="1"')}</div>`).join("")}
+      </div></div>
+    <div><div class="eyebrow">${COLLECTIONS[p.cat].title}</div><h1>${p.name}</h1>
+      <p>${p.type} &middot; ${p.ml} ml</p><p style="font-size:26px;color:#fff;margin:14px 0">${money(p.price)}</p>
+      <div class="notes"><div><span>Top</span><span>${p.top}</span></div><div><span>Heart</span><span>${p.heart}</span></div><div><span>Base</span><span>${p.base}</span></div></div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+        <div class="qty"><button onclick="setQty(-1)" aria-label="Decrease">&minus;</button><span id="q">1</span><button onclick="setQty(1)" aria-label="Increase">+</button></div>
+        <button class="btn solid" onclick="addToCart('${p.slug}',qtyNow)">Add to Bag</button>
+      </div></div></div></section>
+    <section class="wrap" style="padding-top:0"><div class="center"><h2>You May Also Like</h2></div>
+      <div class="grid">${PRODUCTS.filter(x=>x.cat===p.cat&&x.slug!==p.slug).map(card).join("")}</div></section>`;
+}
+function setQty(d){ qtyNow = Math.max(1, qtyNow+d); document.getElementById("q").textContent = qtyNow; }
+function swapMain(el){
+  const src = el.querySelector("picture"); if(!src) return;
+  const main = document.querySelector("#mainimg .frame");
+  const old = main.querySelector("picture"); if(old) old.remove();
+  main.appendChild(src.cloneNode(true));
+}
+
+/* ================= ROUTER ================= */
+function route(){
+  const [,view,arg] = location.hash.split("/");
+  document.getElementById("app").innerHTML = view==="collection" ? collection(arg) : view==="product" ? product(arg) : home();
+  scrollTo(0,0);
+}
+addEventListener("hashchange", route);
+route(); renderBag();
+</script>
+</body>
+</html>
